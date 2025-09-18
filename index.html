@@ -59,47 +59,154 @@ a{
 a:hover{
   text-decoration: underline;
 }
+.hero{
+  position: relative;
+  max-width: 1100px;
+  margin: clamp(16px,5vw,48px) auto;
+  padding: 0 20px;
+}
+
+.hero-art-wrap{
+  position: relative;
+  width: 100%;
+  /* 482.34 / 394.65 ≈ 1.222 → 122.2% */
+  padding-top: 122.2%; /* makes a responsive box matching SVG ratio */
+  background: #081d17; /* fallback if SVG doesn’t load */
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.hero-art{
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  display: block;
+}
+
+.hero-overlay{
+  position: absolute; inset: 0;
+  pointer-events: none; 
+}
+
+.stage{
+  position: relative;
+  width: min(1100px, 95vw);
+  aspect-ratio: 394.65 / 482.34;
+  margin: clamp(16px,4vw,48px) auto;
+  isolation: isolate;
+}
+
+/* Background SVG fills the stage */
+.stage .bg{
+  position:absolute; inset:0;
+  width:100%; height:100%;
+  display:block;
+}
+
+.chip{
+  --w: 220px;   /* chip box width; tweak per chip */
+  position: absolute;
+  left: calc(var(--x) / 394.65 * 100%);
+  top:  calc(var(--y) / 482.34 * 100%);
+  transform: translate(-50%, -50%);
+  width: var(--w);
+  color:#e9f5ef;
+  background: rgba(10,52,40,.9);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 16px;
+  padding: 14px 16px;
+  box-shadow: 0 10px 24px rgba(0,0,0,.35);
+}
+
+.chip h1{
+  margin: 0 0 8px;
+  font-size: clamp(22px, 4vw, 34px);
+}
+
+.chip p, .chip li, .chip a{
+  font-size: clamp(14px, 1.9vw, 18px);
+  line-height: 1.5;
+}
+
+.gif-grid{
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2-wide grid */
+  gap: 8px;
+  padding: 10px;
+  background: rgba(0,0,0,.45);
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.35);
+  z-index: 5;             /* above background, below modals */
+  backdrop-filter: blur(4px);
+  max-width: min(40vw, 320px);
+}
+
+.gif-grid img{
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1 / 1;    /* tidy squares; remove if you want natural aspect */
+  object-fit: cover;      /* fill the square */
+  border-radius: 6px;
+  display: block;
+}
+@media (max-width: 640px){
+  .gif-grid{ grid-template-columns: 1fr; max-width: 160px; } /* stack on small screens */
+}
+
+.links li{ margin: 6px 0; }
+.chip a{ color: #8fffc6; text-decoration: none; }
+.chip a:hover{ text-decoration: underline; }
+
 </style>
 
 </head>
 <body>
-  <div class="content">
-    <img src="My_photo.png" alt="My_photo" >
-    <h1 style="text-align: center;">Eduardo Diaz</h1>
+<section class="hero">
+  <div class="hero-art-wrap">
+    <svg class="hero-art" viewBox="0 0 394.65 482.34" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <image href="website page-1.svg" x="0" y="0" width="100%" height="100%" />
+    </svg>
   </div>
-  <div class="paragraphs">
-    <p>Computer Engineering undergradute at Texas A&M. An eagle scout of troop 209 Eagle Scout who has lead multiple community service projects. A hobbiest Animator and digital artist Specializing in adobe product such as adobe after effects and adobe illistrator. </p>
-    <div class="right-col">
-      <ul class="contacts">
-        <li>Phone number: <a href="tel:+18327086816">+1 (832) 708 6816</a></li>
-        <li>School email: <a href="mailto:edudiaz7979@tamu.edu">+edudiaz7979@tamu.edu</a></li>
-        <li>School email: <a href="mailto:edudiaz7979@gmail.com">+edudiaz7979@gmail.com</a></li>
-      </ul>
 
-      <!-- THIS IS PLACE HOLDER LINKS -->
-      <ul class="links"> 
-        <li><a href="index - Copy.html"> Service</a></li>
-        <li><a href="index - Copy (2).html"> Qualifications</a></li>
-        <li><a href="index - Copy (3).html" > Technical portfoilia</a></li>
+  <div class="hero-overlay">
+    <div class="chip" style="--x: 70; --y: 140; --w:24% ;">
+      <h1>Summary</h1>
+      <p>Computer Engineering undergraduate at Texas A&amp;M. Eagle Scout. Hobbyist animator &amp; digital artist.</p>
+    </div>
+
+    <div class="chip" style="--x: 325; --y: 140;--w:24% ;">
+      <h1>Contacts</h1>
+      <ul>
+        <li>Phone: <a href="tel:+18327086816">+1 (832) 708-6816</a></li>
+        <li>TAMU: <a href="mailto:edudiaz7979@tamu.edu">edudiaz7979@tamu.edu</a></li>
+        <li>Personal: <a href="mailto:edudiaz7979@gmail.com">edudiaz7979@gmail.com</a></li>
       </ul>
     </div>
+
+    <div class="chip" style="--x: 325; --y: 260;--w:24% ;">
+      <h1>Links</h1>
+      <ul class="links">
+        <li><a href="index - Copy.html">Service</a></li>
+        <li><a href="index - Copy (2).html">Qualifications</a></li>
+        <li><a href="index - Copy (3).html">Technical portfolio</a></li>
+      </ul>
+    </div>
+
+    <div class="chip" style="--x:197; --y:73; padding:0; background:none; border:none; box-shadow:none;">
+      <img src="My_photo.png" alt="Headshot of Eduardo Diaz" style="width:160px;height:160px;border-radius:50%;border:4px solid rgba(210,168,87,.9);display:block;margin:0 auto;">
+    </div>
+
+    <div class="gif-grid">
+      <img src="gifs/one.gif"  alt="" loading="lazy">
+      <img src="gifs/two.gif"  alt="" loading="lazy">
+      <img src="gifs/three.gif" alt="" loading="lazy">
+      <img src="gifs/four.gif" alt="" loading="lazy">
+    </div>
   </div>
-</body>
-<!--.center {
-  display: block;
-  margin-left: auto;
-  margin-right: auto;
-  width: 50%;
-}-->
-<!--<table width="100%" border="0" cellspacing="0" cellpadding="0">
-  <tr>
-    <td align="center"><h3><font color="#990000">Eduardo Daiz Start!!</font></h3></td>
-  </tr>
-  <tr>
-    <td align="center"><font color="#990000"><br><br>This page is currently under construction.</font></td>
-  </tr>
-</table>-->
-<body>
+</section>
 
 </body>
 </html>
